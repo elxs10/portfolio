@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elias T Kurian — Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a Linux and DevOps systems engineer, in a black, giant-type style with scroll-driven effects. Visitors scroll through pinned sections: an intro, an F1 data app shown on phone screens, a CI/CD pipeline project, a work and education timeline, skills and contact links, plus a résumé that opens in a panel. A green ambient glow at the bottom of the screen grows as the page scrolls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mute:#a1a1a6;--dim:#48484a;--panel:#141416;--line:#1d1d1f;--blue:#2997ff;--red:#e8002d;--green:#30d158;--orange:#ff9f0a;--mono:'JetBrains Mono',ui-monospace,monospace;--disp:Rajdhani,'Inter',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.big{font-weight:800;letter-spacing:-.03em;line-height:1.03}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+main{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pin{height:auto!important}.stick{position:static;height:auto;min-height:100vh;padding:96px 0}}
+</style>
+</head>
+<body>
+
+<style>
+#glow{position:fixed;left:50%;bottom:0;width:150vw;height:62vh;transform:translate(-50%,40%);pointer-events:none;z-index:0;background:radial-gradient(50% 50% at 50% 50%,rgba(48,209,88,.55),rgba(48,209,88,.16) 45%,rgba(48,209,88,0) 72%);opacity:.3;transform-origin:50% 100%}
+nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.78);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;min-height:52px;font-size:14px}
+nav b{font-weight:600}nav div{display:flex;flex-wrap:wrap;gap:4px 22px}nav div a{color:var(--mute)}nav div a:hover{color:var(--ink);text-decoration:none}
+</style>
+<div id="glow" aria-hidden="true"></div>
+<nav aria-label="Main"><div class="wrap"><b>Elias T Kurian</b><div><a href="#f1">F1 App</a><a href="#pipe">Projects</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<main>
+<style>
+#hero{height:190vh}
+#hero .stick{justify-content:center;text-align:center}
+#hero .in{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 20px;will-change:transform}
+#hero h1{font-size:clamp(52px,10.5vw,148px)}
+#hero p{font-size:clamp(20px,2.6vw,34px);font-weight:600;color:var(--mute)}
+#hero .links{display:flex;gap:28px;font-size:19px;margin-top:8px}
+.cvbtn{font:inherit;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;min-height:44px}.cvbtn:hover{text-decoration:underline}.cvbtn:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+#hero .links{align-items:center}
+#hero .hint{position:absolute;bottom:34px;left:0;right:0;font-size:13px;color:var(--mute)}
+</style>
+<section id="hero" class="pin" data-k="hero">
+  <div class="stick"><div class="in">
+    <h1 class="big" id="hname">Elias T Kurian.</h1>
+    <p id="hsub">Systems Engineer. Linux, cloud and CI/CD.</p>
+    <div class="links" id="hlinks"><a href="#f1">See the work ›</a><button type="button" class="cvbtn" id="cvopen">Résumé ›</button><a href="https://github.com/elxs10">GitHub ›</a></div>
+  </div><div class="hint" id="hhint">Scroll ↓</div></div>
+</section>
+
+<style>
+#intro{height:260vh}
+#intro .lead{font-size:clamp(30px,5.2vw,66px);font-weight:700;line-height:1.14;letter-spacing:-.02em;color:var(--dim);max-width:1060px}
+#intro .lead span{transition:color .25s}
+#intro ul{list-style:none;padding:0;margin:48px 0 0;display:flex;flex-direction:column;gap:16px;font-size:clamp(18px,2vw,26px);font-weight:600}
+#intro li{display:flex;align-items:center;gap:16px;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+#intro li.on{opacity:1;transform:none}
+#intro li i{width:11px;height:11px;border-radius:50%;flex:none}
+</style>
+<section id="intro" class="pin" data-k="intro">
+  <div class="stick"><div class="wrap">
+    <p class="lead" id="lead">Linux-first DevOps engineer who likes keeping systems running and automating the boring parts.</p>
+    <ul id="facts">
+      <li><i style="background:var(--blue)"></i>Server migrations, done without downtime.</li>
+      <li><i style="background:var(--green)"></i>Pipelines that deploy on every push.</li>
+      <li><i style="background:var(--orange)"></i>AWS Certified Solutions Architect – Associate.</li>
+    </ul>
+  </div></div>
+</section>
+
+<style>
+#f1{height:460vh;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#f1 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;width:100%}
+#f1 .tag{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:.18em;color:var(--red)}
+#f1 h2{font-size:clamp(36px,5vw,68px);margin:12px 0 26px}
+.dots{display:flex;gap:10px;margin-bottom:22px}.dots i{width:46px;height:4px;border-radius:2px;background:var(--dim);transition:background .4s}.dots i.on{background:var(--red)}
+.caps{position:relative;min-height:190px}
+.cap{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .45s}
+.cap.on{opacity:1;transform:none}.cap.gone{transform:translateY(-24px)}
+.cap .n{font-family:var(--mono);font-size:14px;color:var(--red)}.cap h3{font-size:clamp(24px,2.6vw,32px)}.cap p{color:var(--mute);font-size:18px;max-width:460px}
+.cap .fact{font-size:clamp(20px,2.2vw,26px);font-weight:800}.cap .fact small{display:block;font-size:16px;font-weight:400;color:var(--mute)}
+.stage{position:relative;height:min(690px,86vh);display:grid;place-items:center}
+.phone{position:absolute;width:290px;height:600px;border-radius:42px;border:7px solid #3a3a3c;background:#000;padding:24px 15px;display:flex;flex-direction:column;gap:9px;overflow:hidden;box-shadow:0 30px 90px rgba(232,0,45,.2);opacity:0;transform:translateY(120px) scale(.96);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.phone.on{opacity:1;transform:none}.phone.gone{opacity:0;transform:translateY(-110px) scale(.94)}
+.phone .t{font-family:var(--disp);font-size:31px;line-height:1}.phone .s{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.row{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:8px;background:var(--panel);font-size:11px}
+.row .p{width:15px;font-family:var(--mono);color:var(--mute)}.row .d{flex:1;font-family:var(--disp);font-size:16px}.row .g{font-family:var(--mono);color:var(--mute)}
+.row .bar{width:3px;height:22px;border-radius:2px}.row .ty{width:20px;height:20px;border-radius:50%;border:2px solid;font-size:10px;display:grid;place-items:center}
+.live .row{background:none;border-radius:0;border-bottom:1px solid var(--panel)}
+.pill{font-family:var(--mono);font-size:10px;padding:5px 10px;border-radius:20px;border:1px solid var(--dim);color:var(--mute)}
+.tile{background:var(--panel);border-radius:9px;padding:9px}.tile small{font-size:10px;color:var(--mute);font-family:var(--mono)}.tile b{display:block;font-family:var(--disp);font-size:23px}
+.chart path{fill:none;stroke-width:2.4;stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset 1.4s ease .3s}.phone.on .chart path{stroke-dashoffset:0}
+.note{position:absolute;bottom:0;left:0;right:0;text-align:center;font-family:var(--mono);font-size:13px;color:var(--mute)}
+@media(max-height:780px){.phone{scale:.8}}
+@media(max-width:820px){#f1 .grid{grid-template-columns:minmax(0,1fr);gap:14px}#f1 h2{margin:8px 0 14px}.stage{order:-1;height:52vh}.phone{transform-origin:50% 50%;scale:.62}.caps{min-height:150px}.cap p{font-size:16px}.note{display:none}}
+</style>
+<section id="f1" class="pin" data-k="f1">
+  <div class="stick"><div class="wrap"><div class="grid">
+    <div>
+      <div class="tag">FEATURED PROJECT</div>
+      <h2 class="big">F1 2026. Live, in your pocket.</h2>
+      <div class="dots" id="dots"><i></i><i></i><i></i></div>
+      <div class="caps" id="caps">
+        <div class="cap"><span class="n">01 / 03</span><h3>Standings</h3><p>Championship standings, ranked with team colours.</p></div>
+        <div class="cap"><span class="n">02 / 03</span><h3>Telemetry</h3><p>Speed, RPM and throttle traces, with live aero and brake status.</p></div>
+        <div class="cap"><span class="n">03 / 03</span><h3>Live race</h3><p>Positions, gaps and tyres, refreshing every 15 seconds.</p></div>
+        <div class="cap"><div class="fact">Redis → PostgreSQL → OpenF1<small>A cache-first backend, with TTLs from 30 seconds to 7 days.</small></div><div class="fact" style="margin-top:12px">4 containers, 1 command<small>docker compose up starts the whole stack.</small></div><a href="https://github.com/elxs10/f1proj" style="margin-top:12px;font-size:18px">View on GitHub ›</a></div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="phone" id="ph0"><div class="t">Standings</div><div class="s">ROUND · RACE</div><div style="height:2px;width:34px;background:var(--red)"></div><div id="stand"></div></div>
+      <div class="phone" id="ph1"><div class="t">Telemetry</div><div style="display:flex;gap:6px"><span class="pill" style="border-color:var(--green);color:var(--green)">AERO ACTIVE</span><span class="pill">NO BRAKE</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><div class="tile"><small>SPEED</small><b>312 km/h</b></div><div class="tile"><small>RPM</small><b>11,240</b></div></div>
+        <div class="tile chart"><small>SPEED TRACE</small><svg viewBox="0 0 220 100" width="100%" height="110" aria-hidden="true"><path stroke="#e8002d" d="M0 78L20 44L40 24L60 22L75 66L90 80L110 38L130 20L150 18L165 60L180 74L200 32L220 22"/></svg></div>
+        <div class="tile chart"><small>THROTTLE %</small><svg viewBox="0 0 220 80" width="100%" height="88" aria-hidden="true"><path stroke="#30d158" d="M0 12L40 12L55 68L70 68L85 12L140 12L150 62L165 62L175 12L220 12"/></svg></div></div>
+      <div class="phone live" id="ph2"><div class="t">LIVE</div><div class="s" style="color:var(--red)">● AUTO-REFRESH 15 s</div><div id="live"></div></div>
+      <div class="note">Screens drawn from the app's code, with sample data</div>
+    </div>
+  </div></div></div>
+</section>
+
+<style>
+#pipe{height:260vh}
+#pipe .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+#pipe h2{font-size:clamp(38px,5.4vw,74px);margin:10px 0 18px}#pipe .k{font-size:14px;color:var(--mute)}
+#pipe p{color:var(--mute);font-size:19px;max-width:480px;margin-bottom:16px}
+.term{background:var(--panel);border-radius:20px;padding:30px 34px;font-family:var(--mono);font-size:clamp(13px,1.45vw,18px);line-height:2.2;min-height:250px}
+.term div{opacity:0;transform:translateX(-18px);transition:opacity .4s,transform .4s,color .4s}.term div.on{opacity:1;transform:none}.term div.past{color:var(--mute)}
+.card{background:var(--panel);border-radius:20px;padding:24px 28px;margin-top:44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;opacity:0;transform:translateY(40px);transition:opacity .5s,transform .5s}.card.on{opacity:1;transform:none}
+.card b{font-size:22px}.card span{display:block;color:var(--mute);font-size:16px}
+@media(max-width:820px){#pipe .grid{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+<section id="pipe" class="pin" data-k="pipe">
+  <div class="stick"><div class="wrap" style="width:100%">
+    <div class="grid">
+      <div><div class="k">Project</div><h2 class="big">Zero-touch deploys.</h2><p>Every git push runs GitHub Actions and rolls out to a minikube cluster, with ReplicaSets that heal themselves and resource limits that keep apps from crowding each other.</p><a href="https://github.com/elxs10/proj1">View on GitHub ›</a></div>
+      <div class="term" id="term"><div>$ git push origin main</div><div>✓ build &amp; test (GitHub Actions)</div><div>✓ kubectl apply -f deployment.yaml</div><div style="color:var(--green)">✓ 3/3 replicas ready</div></div>
+    </div>
+    <div class="card" id="outpass"><div><b>Digital Hostel Outpass System</b><span>Flutter + Node.js · replaced a paper-based process</span></div></div>
+  </div></div>
+</section>
+
+<style>
+#journey{height:260vh;border-top:1px solid var(--line)}
+#journey h2{font-size:clamp(38px,5.4vw,74px);margin-bottom:44px}
+.tl{position:relative;padding-left:40px;display:flex;flex-direction:column;gap:38px}
+.tl .rail,.tl .fill{position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--panel)}
+.tl .fill{background:var(--ink);transform-origin:50% 0;transform:scaleY(0);transition:transform .6s}
+.ev{position:relative;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}.ev.on{opacity:1;transform:none}.ev.past{opacity:.7}
+.ev::before{content:"";position:absolute;left:-46px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--c)}
+.ev .w{font-family:var(--mono);font-size:14px;color:var(--c)}.ev h3{font-size:clamp(21px,2.4vw,30px);margin:4px 0}.ev p{color:var(--mute);max-width:760px}
+</style>
+<section id="journey" class="pin" data-k="journey">
+  <div class="stick"><div class="wrap" style="width:100%">
+    <h2 class="big">Experience &amp; education.</h2>
+    <div class="tl" id="tl"><i class="rail"></i><i class="fill" id="tlfill"></i>
+      <div class="ev" style="--c:var(--blue)"><div class="w">Nov 2024 – Present · Work</div><h3>System Administrator · Armia Systems Ltd, Kochi</h3><p>End-to-end server migrations with scripted workflows, Linux, DNS and network troubleshooting, payment gateway monitoring on DigitalOcean, and security audits.</p></div>
+      <div class="ev" style="--c:var(--orange)"><div class="w">Feb 2025 · Certification</div><h3>AWS Certified Solutions Architect – Associate</h3><p>Amazon Web Services</p></div>
+      <div class="ev" style="--c:var(--green)"><div class="w">Jun 2020 – Jun 2024 · Education</div><h3>B.Tech, Information Technology</h3><p>Amal Jyothi College of Engineering</p></div>
+    </div>
+  </div></div>
+</section>
+
+<style>
+#skills{height:210vh}
+#skills h2{font-size:clamp(38px,5.4vw,74px);margin-bottom:40px}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk div{background:var(--panel);border-radius:18px;padding:22px;opacity:0;transform:translateY(26px) scale(.9);transition:opacity .45s,transform .5s cubic-bezier(.3,1.4,.5,1)}.sk div.on{opacity:1;transform:none}
+.sk b{display:block;font-size:22px;margin-bottom:6px}.sk span{color:var(--mute);font-size:16px}
+@media(max-width:820px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="skills" class="pin" data-k="skills">
+  <div class="stick"><div class="wrap" style="width:100%">
+    <h2 class="big">The toolkit.</h2>
+    <div class="sk" id="sk"></div>
+  </div></div>
+</section>
+
+<style>
+#contact{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;padding:80px 20px 40px;position:relative}
+#contact h2{font-size:clamp(64px,12vw,150px)}
+#contact .l{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;font-size:21px}
+#contact .mail{color:var(--mute);font-size:16px}
+footer{margin-top:60px;font-size:13px;color:var(--mute)}
+</style>
+<section id="contact">
+  <h2 class="big">Let's talk.</h2>
+  <div class="l"><a href="mailto:eliastkurian3014@gmail.com">Email ›</a><a href="https://linkedin.com/in/elias-t-kurian">LinkedIn ›</a><a href="https://github.com/elxs10">GitHub ›</a></div>
+  <div class="mail">eliastkurian3014@gmail.com</div>
+  <footer>© 2026 Elias T Kurian</footer>
+</section>
+</main>
+
+<style>
+#cv{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:1px solid var(--line);border-radius:22px;background:#0b0b0c;color:var(--ink)}
+#cv::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+#cv .top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 28px;background:#0b0b0c;border-bottom:1px solid var(--line)}
+#cv .top b{font-size:18px}#cv .x{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+#cv .body{padding:28px;display:flex;flex-direction:column;gap:26px;font-size:16px}
+#cv h3{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:10px;letter-spacing:.02em}
+#cv h4{font-size:19px;margin:0}#cv .meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+#cv ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:#d6d6db}
+#cv p{color:#d6d6db}#cv .sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}#cv .sk div{opacity:1;transform:none;background:none;padding:0}
+#cv .sk b{font-size:14px;margin:0}#cv .sk span{font-size:14px}
+@media(max-width:600px){#cv .sk{grid-template-columns:minmax(0,1fr)}#cv .body{padding:20px}}
+</style>
+<dialog id="cv" aria-labelledby="cvt">
+  <div class="top"><b id="cvt">Elias T Kurian — Résumé</b><button type="button" class="x" id="cvclose">Close</button></div>
+  <div class="body">
+    <div><p>eliastkurian3014@gmail.com · <a href="https://linkedin.com/in/elias-t-kurian">linkedin.com/in/elias-t-kurian</a> · <a href="https://github.com/elxs10">github.com/elxs10</a></p></div>
+    <div><h3>Summary</h3><p>Systems Engineer with hands-on experience at Armia Systems Ltd managing Linux servers, troubleshooting DNS and network issues, and running end-to-end server migrations. Automates operational workflows with Bash and supports Docker and Jenkins CI/CD pipelines. AWS Certified Solutions Architect – Associate.</p></div>
+    <div><h3>Experience</h3><h4>System Administrator · Armia Systems Ltd</h4><div class="meta">Kochi · Nov 2024 – Present</div>
+      <ul><li>Executed end-to-end server migrations across hosting platforms using scripted workflows, including email migration scripts, for seamless transitions and service continuity.</li><li>Troubleshot Linux servers (Ubuntu, CentOS/Red Hat), sped up ticket workflows, and handled DNS, network configuration, account creation and user access. Monitored payment gateway servers on DigitalOcean.</li><li>Ran security audits, vulnerability monitoring and compliance reviews, and applied security best practices for secure access control across client architectures.</li></ul></div>
+    <div><h3>Projects</h3>
+      <h4>F1 2026 Data App</h4><div class="meta">Node.js · Express · Redis · PostgreSQL · Docker Compose</div><p>Full-stack Formula 1 app with standings, telemetry, calendar, live positions and race history from the OpenF1 API. Cache-first data flow (Redis, then PostgreSQL, then OpenF1) with TTLs from 30 seconds to 7 days; four containers start with one docker compose up.</p>
+      <h4 style="margin-top:16px">Automated Cloud-Native Deployment Pipeline</h4><div class="meta">GitHub Actions · Kubernetes (minikube)</div><p>Git-triggered CI/CD to a local cluster with ReplicaSets for high availability and resource limits against noisy neighbours: every commit becomes a live, self-healing app.</p>
+      <h4 style="margin-top:16px">Digital Hostel Outpass System</h4><div class="meta">Flutter · Node.js</div><p>Cross-platform app that replaced a paper-based outpass process.</p></div>
+    <div><h3>Education</h3><h4>B.Tech, Information Technology</h4><div class="meta">Amal Jyothi College of Engineering · Jun 2020 – Jun 2024</div></div>
+    <div><h3>Certification</h3><h4>AWS Certified Solutions Architect – Associate</h4><div class="meta">Amazon Web Services · Feb 2025</div></div>
+    <div><h3>Skills</h3><div class="sk">
+      <div><b>OS &amp; administration</b> <span>Linux (Ubuntu, CentOS/Red Hat), user access management</span></div>
+      <div><b>Scripting</b> <span>Bash, Python, Shell</span></div>
+      <div><b>Containers &amp; CI/CD</b> <span>Docker, Docker Compose, Jenkins, GitHub Actions</span></div>
+      <div><b>Cloud</b> <span>AWS (EC2, S3, IAM, Route 53), DigitalOcean</span></div>
+      <div><b>Networking &amp; Git</b> <span>DNS, TCP/IP, network configuration, Git</span></div>
+      <div><b>IaC</b> <span>Kubernetes (minikube), Terraform (learning)</span></div>
+      <div><b>Backend</b> <span>Node.js, Express, REST APIs, Redis</span></div>
+      <div><b>Databases</b> <span>PostgreSQL, MongoDB</span></div>
+    </div></div>
+  </div>
+</dialog>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const ease = x => 1 - Math.pow(1 - x, 3);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// sample rows for the phone screens
+const rows = [['1','#ff9f0a','DRIVER A','LEADER','#e8002d','S'],['2','#2997ff','DRIVER B','+1.2s','#ff9f0a','M'],['3','#30d158','DRIVER C','+3.8s','#e8002d','S'],['4','#e8002d','DRIVER D','+5.1s','#f5f5f7','H'],['5','#ff9f0a','DRIVER E','+8.4s','#ff9f0a','M'],['6','#a1a1a6','DRIVER F','+11.0s','#e8002d','S'],['7','#2997ff','DRIVER G','+14.7s','#f5f5f7','H'],['8','#48484a','DRIVER H','+19.3s','#ff9f0a','M'],['9','#30d158','DRIVER I','+21.6s','#f5f5f7','H']];
+$('#stand').innerHTML = rows.map(r => `<div class="row" style="margin-bottom:6px"><span class="p">${r[0]}</span><span class="bar" style="background:${r[1]}"></span><span class="d">${r[2]}</span><span class="g">${r[3]}</span></div>`).join('');
+$('#live').innerHTML = rows.map(r => `<div class="row"><span class="p">${r[0]}</span><span class="d">${r[2]}</span><span class="ty" style="color:${r[4]};border-color:${r[4]}">${r[5]}</span><span class="g" style="width:56px;text-align:right">${r[3]}</span></div>`).join('');
+
+const skills = [['Linux','Ubuntu, CentOS / Red Hat'],['Scripting','Bash, Python, Shell'],['CI/CD','Jenkins, GitHub Actions'],['Containers','Docker, Compose, Kubernetes'],['AWS','EC2, S3, IAM, Route 53'],['Networking','DNS, TCP/IP, Git'],['Backend','Node.js, Express, Redis'],['Databases','PostgreSQL, MongoDB']];
+$('#sk').innerHTML = skills.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+
+// the intro lights up word by word
+const lead = $('#lead');
+const words = lead.textContent.trim().split(' ');
+lead.innerHTML = words.map(w => `<span>${w}</span>`).join(' ');
+const wspans = [...lead.children];
+
+const hname = $('#hname'), hsub = $('#hsub'), hlinks = $('#hlinks'), hhint = $('#hhint');
+const facts = $$('#facts li'), caps = $$('#caps .cap'), dots = $$('#dots i'), phones = [$('#ph0'), $('#ph1'), $('#ph2')];
+const term = $$('#term div'), outpass = $('#outpass'), evs = $$('.ev'), tlfill = $('#tlfill'), tiles = $$('#sk div');
+const glow = $('#glow'), contact = $('#contact');
+const cv = $('#cv');
+$('#cvopen').addEventListener('click', () => { try { cv.showModal(); } catch (e) { cv.setAttribute('open', ''); } });
+$('#cvclose').addEventListener('click', () => cv.close());
+cv.addEventListener('click', e => { if (e.target === cv) cv.close(); });
+
+const prog = el => { const r = el.getBoundingClientRect(), h = r.height - innerHeight; return h > 0 ? clamp(-r.top / h) : (r.top < innerHeight * .5 ? 1 : 0); };
+
+const F = {
+  hero(p) {
+    const k = ease(seg(p, .05, .85));
+    hname.style.transform = `scale(${1 - .32 * k})`; hname.style.opacity = 1 - seg(p, .2, .85);
+    hsub.style.opacity = 1 - seg(p, .05, .6); hlinks.style.opacity = 1 - seg(p, 0, .5); hhint.style.opacity = 1 - seg(p, 0, .15);
+  },
+  intro(p) {
+    const n = wspans.length;
+    wspans.forEach((s, i) => { s.style.color = seg(p, .05 + i / n * .5, .1 + i / n * .5) > .5 ? 'var(--ink)' : ''; });
+    facts.forEach((li, i) => li.classList.toggle('on', p > .62 + i * .1));
+  },
+  f1(p) {
+    const n = p < .3 ? 0 : p < .58 ? 1 : p < .82 ? 2 : 3;
+    caps.forEach((c, i) => { c.classList.toggle('on', i === n); c.classList.toggle('gone', i < n); });
+    phones.forEach((ph, i) => { const on = i === Math.min(n, 2); ph.classList.toggle('on', on); ph.classList.toggle('gone', i < Math.min(n, 2)); });
+    dots.forEach((d, i) => d.classList.toggle('on', i === Math.min(n, 2)));
+  },
+  pipe(p) {
+    const n = Math.floor(seg(p, .08, .72) * 4) - (p < .08 ? 1 : 0);
+    term.forEach((d, i) => { d.classList.toggle('on', i <= Math.max(0, n)); d.classList.toggle('past', i < n && i < 3); });
+    outpass.classList.toggle('on', p > .8);
+  },
+  journey(p) {
+    const n = p < .3 ? 0 : p < .6 ? 1 : 2;
+    evs.forEach((e, i) => { e.classList.toggle('on', i <= n); e.classList.toggle('past', i < n); });
+    tlfill.style.transform = `scaleY(${[.12, .55, 1][n]})`;
+  },
+  skills(p) { tiles.forEach((t, i) => t.classList.toggle('on', p > (i < 4 ? .08 : .4) + (i % 4) * .04)); }
+};
+const pins = $$('.pin');
+
+let ticking = false;
+const draw = () => {
+  ticking = false;
+  pins.forEach(el => F[el.dataset.k](prog(el)));
+  // the green light at the bottom grows as the page scrolls, fullest at "Let's talk"
+  const doc = document.documentElement, total = doc.scrollHeight - innerHeight;
+  const p = total > 0 ? clamp(scrollY / total) : 1;
+  const end = clamp(1 - contact.getBoundingClientRect().top / innerHeight);
+  glow.style.opacity = (.28 + .42 * p + .3 * end).toFixed(3);
+  glow.style.transform = `translate(-50%, ${(40 - 25 * end).toFixed(1)}%) scaleY(${(1 + .5 * end).toFixed(3)})`;
+};
+const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+
+if (still) {
+  pins.forEach(el => F[el.dataset.k](1));
+  F.hero(0); F.f1(.9);
+  caps.forEach(c => { c.style.position = 'static'; c.classList.add('on'); c.classList.remove('gone'); });
+  $('#caps').style.minHeight = '0';
+  glow.style.opacity = '.6';
+} else {
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  draw();
+}
+}
+</script>
+</body>
+</html>
